@@ -1,0 +1,28 @@
+---
+interface Props {
+  size?: number;
+  variant?: 'mark' | 'full';
+  class?: string;
+}
+const { size = 34, variant = 'mark', class: className = '' } = Astro.props;
+const src =
+  variant === 'full' ? '/images/dcg/logo-full.png' : '/images/dcg/logo-mark.png';
+---
+
+<img
+  src={src}
+  width={size}
+  height={size}
+  alt=""
+  aria-hidden="true"
+  decoding="async"
+  class={`dcg-logo ${className}`.trim()}
+/>
+
+<style>
+  .dcg-logo {
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+</style>
